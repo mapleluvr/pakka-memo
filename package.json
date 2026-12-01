@@ -1,0 +1,73 @@
+{
+  "name": "@pakka/memo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./dynamite": {
+      "types": "./dist/dynamite.d.ts",
+      "import": "./dist/dynamite.js"
+    },
+    "./agent": {
+      "types": "./dist/agent.d.ts",
+      "import": "./dist/agent.js"
+    },
+    "./patchouli": {
+      "types": "./dist/patchouli.d.ts",
+      "import": "./dist/patchouli.js"
+    },
+    "./patchouli/mas": {
+      "types": "./dist/patchouli-mas.d.ts",
+      "import": "./dist/patchouli-mas.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "examples"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.test.json",
+    "test": "node scripts/test.mjs",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "smoke:history": "node scripts/history-smoke.mjs",
+    "smoke:package": "npm run build && node scripts/package-smoke.mjs"
+  },
+  "peerDependencies": {
+    "@pakka/agent": "0.7.0",
+    "@pakka/dynamite": "0.5.0",
+    "@pakka/mas": "0.4.0"
+  },
+  "peerDependenciesMeta": {
+    "@pakka/dynamite": {
+      "optional": true
+    },
+    "@pakka/agent": {
+      "optional": true
+    },
+    "@pakka/mas": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mapleluvr/pakka-memo.git"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "@pakka/agent": "file:vendor/pakka-agent-0.7.0.tgz",
+    "@pakka/dynamite": "file:vendor/pakka-dynamite-4a9a10adcac10f31.tgz",
+    "@pakka/mas": "file:vendor/pakka-mas-0.4.0.tgz",
+    "@types/node": "26.6.4",
+    "prettier": "3.6.2",
+    "typescript": "7.0.2",
+    "typescript-ast": "npm:typescript@5.9.3"
+  }
+}
