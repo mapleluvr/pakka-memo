@@ -1,0 +1,21 @@
+{
+  "source": "pakka@cb6756395062f2ed095f75297757146f9f1f4814",
+  "purpose": "Fixed public SDK development consumers; no source checkout resolution",
+  "packages": [
+    {
+      "name": "@pakka/agent",
+      "file": "pakka-agent-0.7.0.tgz",
+      "sha256": "50457a237934cc075ff15a0f9867b28f480640260dcc256f9b1db99ef59197c1"
+    },
+    {
+      "name": "@pakka/mas",
+      "file": "pakka-mas-0.4.0.tgz",
+      "sha256": "c18a09da15ebbc8f213672de7ddb617ecd2dac62d725314391a4fa7a56cd6ffa"
+    },
+    {
+      "name": "@pakka/dynamite",
+      "file": "pakka-dynamite-4a9a10adcac10f31.tgz",
+      "sha256": "4a9a10adcac10f31e450f92b6c55218fb77fb3b4470a1c504e9556cf6ad647ef"
+    }
+  ]
+}
