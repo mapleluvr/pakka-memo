@@ -66,4 +66,4 @@ return rendered;
 
 `createMemoTools({resolve,timeoutMs?})` 在 native invocation 内解析受控 client；推荐 `bindMemoInvocation({runtime,source,service,actor},scope)`。scope 的当前有效性由 Runtime catalog 核验，复制或过期 scope 被拒绝。工具贡献支持 revoke；超时/中断收窄后续发布与提交权限，已经提交的写入通过原请求核对。
 
-可执行入口：[headless](../../examples/headless.mjs)、[安装消费](https://github.com/mapleluvr/pakka/blob/cb6756395062f2ed095f75297757146f9f1f4814/scripts/consumer-memo.mjs)。运行 `npm run smoke:package` 只构建并验证 Memo 独立安装包；`npm test` 运行核心集合与 Memo 影响域。后续馆员与 History Book 接入见 [tasks](https://github.com/mapleluvr/pakka/blob/cb6756395062f2ed095f75297757146f9f1f4814/openspec/changes/add-memo-knowledge/tasks.md)。
+可执行入口：[headless](../../examples/headless.mjs)、[安装消费](../../consumer/consumer-memo.mjs)。运行 `npm run smoke:package` 只构建并验证 Memo 独立安装包；`npm test` 运行核心集合与 Memo 影响域。馆员与 History Book 使用见 [Patchouli](../guides/PATCHOULI.md)和[组合指南](../guides/HISTORY-LIBRARY.md)；后续候选从 [OVERVIEW](../OVERVIEW.md) 接续。
