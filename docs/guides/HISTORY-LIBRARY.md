@@ -18,7 +18,7 @@ flowchart LR
 
 ## 安装与入口
 
-选择[本次 dev 集成验证的归档](https://github.com/mapleluvr/pakka/blob/cb6756395062f2ed095f75297757146f9f1f4814/docs/verification/HISTORY-BOOK-DEV-INTEGRATION.md)或[此前固定配对](https://github.com/mapleluvr/pakka/blob/cb6756395062f2ed095f75297757146f9f1f4814/docs/verification/HISTORY-BOOK-MEMO-PAIR.md)，安装 Agent 与 Dynamite 即可使用独立 Book。完整 API 和独立示例在 Dynamite 包的 `docs/HISTORY-BOOK.md` 与 `examples/history-book.mjs`。该示例只创建一次性存储、编辑、补注、读旧版本并重开，不需要 Memo 或模型服务。
+开发配对由 [vendor 清单](../../vendor/pairing.json)与锁文件固定。复现历史结果时选择[当时 dev 集成验证的归档](https://github.com/mapleluvr/pakka/blob/cb6756395062f2ed095f75297757146f9f1f4814/docs/verification/HISTORY-BOOK-DEV-INTEGRATION.md)或[此前固定配对](https://github.com/mapleluvr/pakka/blob/cb6756395062f2ed095f75297757146f9f1f4814/docs/verification/HISTORY-BOOK-MEMO-PAIR.md)，安装 Agent 与 Dynamite 即可使用独立 Book。完整 API 和独立示例在 Dynamite 包的 `docs/HISTORY-BOOK.md` 与 `examples/history-book.mjs`。该示例只创建一次性存储、编辑、补注、读旧版本并重开，不需要 Memo 或模型服务。
 
 宿主提供两条不同的读取能力：
 
@@ -59,29 +59,21 @@ Memo 搜索的展示标题按完整 Unicode 码点截到 512 个 UTF-8 字节；
 
 来源结果的 `publicationCheck` 由 Memo 在复制 DTO 前取得，再传过 Memo、Patchouli 和原生工具的最后异步边界；它只保存本次实际读集与授权，不是持久权利或知识污染规则。外部异步消费者按 [Memo API](../reference/MEMO-API.md) 保留原结果检查。Memo Wiki 仍使用独立书库权限。
 
-[完整组合示例](../../consumer/history/history-library.mjs)执行以下可核对的工作：
+[完整组合示例](../../consumer/history/history-library.mjs)从真实 Compresser 产物和 Historian Book 开始，登记固定来源并显式推进 Patchouli，经 `memo_search/read` 研究、`history_annotate` 补注、`wiki_write` 发表，最后关闭并重开原存储核对。
 
-1. 业务 Conversation 产生原文，真实 Compresser 发布结构化局部产物，Historian 发布 Book。
-2. 建立 Memo 书库、授予 Patchouli 编辑权，登记固定 Book 版本。
-3. 保存研究请求；请求入队阶段不调用模型。
-4. 显式启用并推进 Patchouli，通过 `memo_search/read` 读取真实来源。
-5. 通过 `history_annotate` 在 Dynamite 保存补注，再通过 `wiki_write` 向 Memo 发表知识；两者独立授权和确认。
-6. `research_finish` 结束研究 run，等待原生 Conversation 空闲，再核对发表引用、原 Book 修订和独立补注。
-7. 正常关闭并重开两个原存储域，核对原 run、Wiki 与 Book，不追加模型请求。
-
-研究 run 完成不能由单次 generation 结束推断。示例的完成条件是：原 run 为 completed、存在预期 Wiki 发表引用、正文与固定来源可读、Book 补注已提交、原生工作已空闲，重开后各结果仍可核对。一般研究可以无发表完成，其语义由 Patchouli 明确结束动作决定。
+示例完成条件为：`research_finish` 后原 run 已 completed、预期 Wiki 及来源可读、Book 补注已提交、原生工作空闲，重开无新增请求。一般研究允许无发表完成；generation 结束只代表投递状态。
 
 Book 与本域记录在业务 Session SQLite；Historian 的任务、seal、attempt 和结果在独立 Historian SQLite；Memo 知识与研究记录在独立 Memo SQLite。三者按固定身份恢复，不共享跨库事务。
 
 ## 本地确定性验证
 
-在 Pakka checkout 中用已构建的固定归档执行：
+在本仓 checkout 中用固定配对归档执行：
 
 ```powershell
-npm run smoke:history -- --agent <pakka-agent.tgz> --dynamite <pakka-dynamite.tgz>
+npm run smoke:history -- --agent <pakka-agent.tgz> --dynamite <pakka-dynamite.tgz> --mas <pakka-mas.tgz>
 ```
 
-runner 先建立只有 Agent＋Dynamite 的仓库外消费者，检查独立 Book 和被动重开，再安装 Memo＋MAS，检查实际 Book 与 Memo 结构端口的声明兼容、来源导航/发布边界及上述真实工具链。使用独立 profile、loopback provider 和本地假 key，不读取用户凭据。每一步记录实际退出状态；原始日志和安装清单仅保存在本地。
+[本仓 runner](../../scripts/history-smoke.mjs) 在仓库外安装 Agent、Dynamite、Memo 与 MAS，检查实际 Book 与 Memo 结构端口的声明兼容、来源导航/发布边界及上述真实工具链。独立 Book 的安装与被动重开由 Dynamite 仓的 `smoke:history` 维护。使用独立 profile、loopback provider 和本地假 key，不读取用户凭据。每一步记录实际退出状态；原始日志和安装清单仅保存在本地。
 
 这种验证证明持久化、权限、调用与恢复的机械路径。真实模型对复杂史料的关系判断、综合叙述及研究价值需要另行限定任务、材料、费用和效果的实验，不能由确定性回答推导。
 

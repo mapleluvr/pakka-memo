@@ -40,4 +40,4 @@ Memo SQLite 保存独立的页面、修订、权限、来源版本、变更和�
 
 ## 使用与形成
 
-API 以公开 TypeScript contracts 为字段依据，headless 和原生工具消费同一服务。当前实现进度、后续 Patchouli/History Book 与小恶魔切片见[任务](https://github.com/mapleluvr/pakka/blob/cb6756395062f2ed095f75297757146f9f1f4814/openspec/changes/add-memo-knowledge/tasks.md)，采用经过见[变更](../changes/memo-knowledge.md)。
+API 以公开 [TypeScript contracts](../../src/contracts.ts) 为字段依据，headless 和原生工具消费同一服务。采用经过见[变更](../changes/memo-knowledge.md)，后续工作从 [OVERVIEW](../OVERVIEW.md) 接续。
